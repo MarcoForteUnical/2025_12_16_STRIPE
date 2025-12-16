@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagamento Completato</title>
+</head>
+<body>
+
+<h1>Pagamento Completato!</h1>
+<p>Grazie per il tuo acquisto.</p>
+
+<p id="session-info"></p>
+
+<script>
+    // Recupera l'ID session dalla query string
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session_id');
+
+    const infoDiv = document.getElementById('session-info');
+
+    if (sessionId) {
+        infoDiv.textContent = "ID della sessione: " + sessionId;
+        console.log("Checkout Session ID:", sessionId);
+
+        // In un'app reale potresti chiamare il tuo backend
+        // per ottenere dettagli del pagamento con questa session_id
+    } else {
+        infoDiv.textContent = "Nessuna sessione trovata.";
+    }
+</script>
+
+</body>
+</html>
